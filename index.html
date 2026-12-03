@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wedding Invitation — Pratik &amp; Leena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4a0712;--deep:#1c0306;--gold:#d8b46a;--gold2:#f3dca0;--cream:#f6ecd9;--ease:cubic-bezier(.65,.02,.2,1);
+--serif:"Cormorant Garamond",Georgia,serif;--script:"Pinyon Script","Snell Roundhand",cursive;--cin:"Cinzel",Georgia,serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--deep);color:var(--cream);font:400 1.15rem/1.6 var(--serif);overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+body.lock{overflow:hidden;height:100svh}
+button,a.btn{font:600 .8rem var(--cin);letter-spacing:.2em;text-transform:uppercase;color:var(--deep);background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a67c33);border:0;border-radius:12px;padding:1rem 1.6rem;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:transform .3s,box-shadow .3s}
+button:hover,a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #d8b46a44}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+/* ENTRANCE OVERLAY (Removed blur & dark background so the video's first frame is visible) */
+#intro{position:fixed;inset:0;z-index:100;background:rgba(0, 0, 0, 0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.8s ease}
+#intro.done{opacity:0;pointer-events:none}
+#cue{background:none;border:0;color:var(--gold2);font:400 1rem var(--cin);letter-spacing:.35em;text-transform:uppercase;text-shadow:0 2px 12px #000;display:flex;flex-direction:column;align-items:center;outline:none;cursor:pointer}
+#cue i{display:block;width:62px;height:62px;margin:0 auto 16px;border:1px solid #f3dca0;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.5);opacity:0}}
+#skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:101;padding:.6rem 1rem;min-height:44px;background:rgba(0,0,0,0.5);color:var(--gold2);border:1px solid #d8b46a88;border-radius:10px;font-size:0.75rem}
+
+/* HERO SECTION WITH VIDEO BACKGROUND */
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem;overflow:hidden;background:#1c0306}
+/* Fixed Video Zoom & Alignment (Top Center keeps Chandelier in view) */
+#bg-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1}
+
+/* Dark effect completely removed, text pushed down slightly to fit exactly in the open space */
+#hero-content{position:relative;z-index:3;width:100%;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity 1.5s ease;margin-top:12vh}
+#hero-content.show{opacity:1}
+
+/* Enhanced text shadows to ensure it pops out on the bright video background */
+.eyebrow{font:400 clamp(.7rem,2.6vw,.9rem) var(--cin);letter-spacing:.4em;text-transform:uppercase;color:var(--gold);text-shadow:0 2px 8px rgba(0,0,0,0.8)}
+.names{font:400 clamp(3.4rem,17vw,8.5rem)/1 var(--script);color:var(--gold2);margin:.15em 0;text-shadow:0 3px 15px rgba(0,0,0,0.9)}
+.names span{display:block}.names em{display:block;font:italic 400 clamp(1.4rem,6vw,2.4rem) var(--serif);color:var(--gold);margin:.1em 0}
+.date{font:600 clamp(1rem,4.4vw,1.5rem) var(--cin);letter-spacing:.3em;margin:1.2rem 0 2rem;text-shadow:0 2px 10px rgba(0,0,0,0.9)}
+.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1.2s,transform 1.2s,filter 1.2s;transition-delay:calc(var(--d,0)*.3s)}
+.in .rv,.rv.in{opacity:1;transform:none;filter:none}
+.scrollcue{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));font:.7rem var(--cin);letter-spacing:.3em;color:var(--gold);opacity:.8;z-index:3;text-shadow:0 2px 8px #000}
+
+/* SECTIONS */
+section{padding:clamp(4rem,12vw,8rem) 1.5rem;text-align:center;position:relative}
+.alt{background:linear-gradient(var(--deep),var(--wine) 50%,var(--deep))}
+.wrap{max-width:760px;margin:0 auto}
+h2{font:400 clamp(2.4rem,10vw,4.5rem)/1.1 var(--script);color:var(--gold2);margin-bottom:1rem}
+.orn{display:block;margin:1rem auto;width:180px;height:14px;background:linear-gradient(90deg,#0000,var(--gold),#0000) center/100% 1px no-repeat}
+.orn::after{content:"❖";color:var(--gold);display:block;font-size:14px;line-height:14px;background:var(--deep);width:30px;margin:0 auto}
+#cdh{font:600 clamp(1.3rem,6vw,2.2rem) var(--cin);letter-spacing:.15em}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;max-width:480px;margin:2rem auto}
+.cd div{border:1px solid #d8b46a77;padding:1rem .4rem;background:#0004;border-radius:18px}
+.cd b{display:block;font:600 clamp(1.6rem,8vw,2.6rem) var(--cin);color:var(--gold2)}.cd small{font:.6rem var(--cin);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+
+.tl{position:relative;max-width:640px;margin:2rem auto;text-align:left;padding-left:2rem}
+.tl::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:1px;background:linear-gradient(var(--gold),#0000);transform-origin:top;transform:scaleY(0);transition:transform 2s}
+.tl.in::before{transform:none}
+.ev{position:relative;margin-bottom:2rem;padding:1.4rem 1.5rem;border:1px solid #d8b46a55;background:#0003;border-radius:20px}
+.ev::before{content:"";position:absolute;left:-2rem;top:1.6rem;width:15px;height:15px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.ev h3{font:600 1.2rem var(--cin);color:var(--gold2);letter-spacing:.1em}.ev p{opacity:.9}.ev a{color:var(--gold)}
+
+/* COUPLE PROFILE CARDS */
+.couple-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:700px;margin:2.5rem auto 0;text-align:center}
+.couple-card{border:1px solid #d8b46a55;background:#0003;border-radius:24px;padding:1.5rem 1rem;box-shadow:0 10px 30px #0005}
+.couple-img{width:100%;aspect-ratio:3/4;border-radius:16px;object-fit:cover;margin-bottom:1rem;border:1px solid #d8b46a77}
+.couple-card h3{font:400 2.2rem var(--script);color:var(--gold2);margin-bottom:.4rem}
+.couple-card p{font-size:.98rem;opacity:.85}
+@media(max-width:600px){.couple-grid{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:900px;margin:2rem auto}
+.gal button{padding:0;border:8px solid #f6ecd9;border-bottom-width:22px;border-radius:16px;background:#f6ecd9;aspect-ratio:3/4;overflow:hidden;box-shadow:0 10px 30px #000a}
+.gal button:nth-child(odd){transform:rotate(-1.4deg)}.gal button:nth-child(even){transform:rotate(1.2deg)}.gal button:nth-child(3){grid-column:span 2;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+#lb{position:fixed;inset:0;z-index:90;background:#000e;display:none;align-items:center;justify-content:center;padding:1rem}
+#lb.on{display:flex}#lb .box{width:min(92vw,520px);height:min(78svh,700px);border:8px solid #f6ecd9;border-radius:18px;overflow:hidden;touch-action:pan-y}
+#lb .n{position:absolute;top:1rem;left:50%;transform:translateX(-50%);font:.8rem var(--cin);color:var(--gold2);letter-spacing:.3em}
+#lb .x,#lb .p,#lb .q{position:absolute;padding:.5rem 1rem;background:#0008;color:var(--gold2);border:1px solid #d8b46a88;border-radius:10px;font-size:1.2rem}
+#lb .x{top:.8rem;right:.8rem}#lb .p{left:.6rem;top:50%}#lb .q{right:.6rem;top:50%}
+
+form{display:grid;gap:1.2rem;max-width:480px;margin:2rem auto;text-align:left;background:#0003;border:1px solid #d8b46a55;border-radius:24px;padding:2rem 1.5rem}
+label{font:.75rem var(--cin);letter-spacing:.2em;color:var(--gold)}
+input,select,textarea{width:100%;font:1.1rem var(--serif);color:var(--cream);background:#0005;border:1px solid #d8b46a77;padding:.9rem;min-height:48px;margin-top:.3rem;border-radius:12px}
+select option{color:#000}
+#rmsg{min-height:1.6em;color:var(--gold2);text-align:center}
+.lantern{position:fixed;bottom:-40px;width:22px;height:30px;border-radius:40% 40% 30% 30%;background:radial-gradient(#fff3b0,#f3a53a);box-shadow:0 0 22px #f3a53a;animation:fl 7s ease-in forwards;z-index:40;pointer-events:none}
+@keyframes fl{to{transform:translate(var(--x),-110svh);opacity:0}}
+#music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;padding:.8rem;min-width:48px;border-radius:50%;display:none;background:var(--gold);color:var(--deep);border:none;box-shadow:0 4px 12px rgba(0,0,0,0.5)}
+.fin .names{font-size:clamp(3rem,15vw,7rem)}
+@media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}.gal button:nth-child(3){grid-column:auto;aspect-ratio:3/4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="lock">
+
+<!-- ENTRANCE SCREEN -->
+<div id="intro" role="dialog" aria-label="Invitation entrance">
+ <button id="cue" aria-label="Tap to enter the invitation"><i></i><span id="cuet">Tap to Open</span></button>
+ <button id="skip">Skip Animation</button>
+</div>
+
+<!-- MUSIC BUTTON -->
+<button id="music" aria-label="Toggle music">♪</button>
+
+<main>
+<!-- HERO SECTION WITH VIDEO (Added #t=0.1 trick to force browsers to load the first frame immediately) -->
+<header id="hero">
+ <video id="bg-video" playsinline muted preload="auto" aria-hidden="true">
+   <source src="https://www.image2url.com/r2/default/videos/1792998754447-e30c913b-ee52-4c60-ba94-db4acb1f708e.mp4#t=0.1" type="video/mp4">
+ </video>
+ 
+ <div id="hero-content">
+   <p class="eyebrow rv" style="--d:1" id="bless"></p>
+   <h1 class="names rv" style="--d:2" id="names"></h1>
+   <p class="eyebrow rv" style="--d:3" id="sub"></p>
+   <p class="date rv" style="--d:4" id="hdate"></p>
+   <a class="btn rv" style="--d:5" id="std" href="#">Save the Date</a>
+ </div>
+ <span class="scrollcue">SCROLL ↓</span>
+</header>
+
+<section class="alt"><div class="wrap"><h2 class="rv">Welcome</h2><i class="orn"></i><p class="rv" id="welcome"></p></div></section>
+
+<!-- THE COUPLE SECTION -->
+<section><div class="wrap"><h2 class="rv">The Couple</h2><i class="orn"></i>
+ <div class="couple-grid rv">
+  <div class="couple-card">
+   <img class="couple-img" src="https://i.ibb.co/1HvcqM5/1e55f47d44ca006344257416f13c6bf9.jpg" alt="Leena" loading="lazy">
+   <h3 id="cBrideName">Leena</h3>
+   <p id="cBrideBio"><strong>The Bride</strong><br>Daughter of<br>Kishor Madhukar Badgujar &amp;<br>Vidya Kishor Badgujar</p>
+  </div>
+  <div class="couple-card">
+   <img class="couple-img" src="https://i.ibb.co/rnFsgBQ/b8e21a97f2e275618b3dbc1fb2ed5272.jpg" alt="Pratik" loading="lazy">
+   <h3 id="cGroomName">Pratik</h3>
+   <p id="cGroomBio"><strong>The Groom</strong><br>Son of<br>Dr. Ramakant Jagannathshet Jadhav &amp;<br>Pratibha Ramakant Jadhav</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap"><p class="eyebrow rv">Counting down to</p><h2 class="rv" id="cdh"></h2>
+ <div class="cd rv" id="cd" aria-live="off"><div><b id="d">–</b><small>Days</small></div><div><b id="h">–</b><small>Hours</small></div><div><b id="m">–</b><small>Min</small></div><div><b id="s">–</b><small>Sec</small></div></div>
+ <p id="cdm" class="rv"></p></div></section>
+
+<section><div class="wrap"><h2 class="rv">The Celebrations</h2><i class="orn"></i><div class="tl" id="tl"></div></div></section>
+
+<section class="alt"><div class="wrap"><h2 class="rv">Venue</h2><i class="orn"></i>
+ <p class="rv"><strong id="vn"></strong><br><span id="va"></span></p>
+ <svg viewBox="0 0 300 150" class="rv" style="width:100%;max-width:420px;margin:1.5rem auto;display:block;border-radius:18px" role="img" aria-label="Decorative illustration"><rect width="300" height="150" fill="#2a0509" stroke="#d8b46a" stroke-opacity=".5" rx="12"/><path d="M0 100Q80 60 150 90T300 50M60 0Q90 70 70 150M220 0Q200 80 240 150" stroke="#d8b46a" stroke-opacity=".35" fill="none" stroke-dasharray="4 4"/><path d="M150 40a14 14 0 1 1 .1 0L150 78z" fill="#d8b46a"/><circle cx="150" cy="40" r="5" fill="#2a0509"/></svg>
+ <a class="btn" id="dir" target="_blank" rel="noopener">Get Directions</a> <button id="ics" style="margin-top:.8rem">Add to Calendar</button></div></section>
+
+<section><div class="wrap"><h2 class="rv">Gallery</h2><i class="orn"></i><div class="gal" id="gal"></div></div></section>
+
+<section class="alt"><div class="wrap"><h2 class="rv">Dress Code</h2><i class="orn"></i><p id="dc"></p></div></section>
+
+<section><div class="wrap"><h2 class="rv">RSVP</h2><i class="orn"></i>
+ <form id="rsvp">
+  <div><label for="rn">Your name</label><input id="rn" required autocomplete="name" placeholder="Your full name"></div>
+  <div><label for="rm">Message (optional)</label><textarea id="rm" rows="3" placeholder="Write your wishes or notes..."></textarea></div>
+  <button type="submit">Send RSVP</button>
+  <button type="button" id="wish" style="margin-top:.6rem;background:transparent;border:1px solid var(--gold);color:var(--gold2)">✦ Release a Wish</button>
+  <p id="rmsg" role="status"></p>
+ </form></div></section>
+
+<section class="fin alt" style="background:radial-gradient(ellipse at 50% 40%,#6b1424,var(--deep) 70%)"><div class="wrap"><p class="eyebrow rv">Together with their families</p>
+ <p class="names rv" id="fnames"></p><p class="date rv" id="fdate"></p><i class="orn"></i><p class="rv" id="foot"></p><p class="rv" id="fam" style="opacity:.8"></p></div></section>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo gallery"><span class="n" id="ln"></span><button class="x" id="lx" aria-label="Close">✕</button><button class="p" id="lp" aria-label="Previous">‹</button><div class="box" id="lbx"></div><button class="q" id="lq" aria-label="Next">›</button></div>
+
+<script>
+/* ===== CLIENT CONFIG ===== */
+const WEDDING_CONFIG={
+ mode:"live",
+ bride:"Leena", groom:"Pratik", nameOrder:"groom-first", initials:"P & L",
+ blessingLine:"With the blessings of our families", heroSubtitle:"Wedding Invitation",
+ weddingDateTime:"2027-02-10T11:30:00+05:30", timeZone:"Asia/Kolkata",
+ venueName:"Maharaja Banquet", venueAddress:"Ground Floor, Kasturi Padam Complex, Opp. D-Mart Road, Sector 10, Airoli, Navi Mumbai 400701",
+ mapsUrl:"https://maps.app.goo.gl/qZottEStVSURbBT49?g_st=aw",
+ dressCode:"Jewel tones & traditional attire",
+ welcomeMessage:"We joyfully invite you to share in the celebration of our wedding. Your presence will make our day truly complete.",
+ footerMessage:"Thank you for being part of our story.", familiesLine:"Badgujar & Jadhav Families",
+ rsvpWhatsApp:"918591198980", rsvpEndpoint:"",
+ audioSrc:"https://cdn.pixabay.com/audio/2022/01/18/audio_d0a13f69d2.mp3",
+ events:[
+   {name:"Haldi", date:"2027-02-09", time:"17:00", venue:"", dress:"", map:""},
+   {name:"Wedding", date:"2027-02-10", time:"11:30", venue:"Maharaja Banquet, Sector 10, Airoli, Navi Mumbai", dress:"", map:"https://maps.app.goo.gl/qZottEStVSURbBT49?g_st=aw"}
+ ],
+ photos:[
+   "https://i.ibb.co/Jwk1z4F8/e6c3b3990e5ca0b21833ce8ba4394e87.jpg",
+   "https://i.ibb.co/1G2vbbW2/94d3fb69c9491d89d3975d3537bd58c8.jpg",
+   "https://i.ibb.co/C3RS3dZb/85ad6f36433bd6c2e03174a3de6e927c.jpg",
+   "https://i.ibb.co/XkzR4nDp/75485c40c639fd251d18267db9fee203.jpg",
+   "https://i.ibb.co/rnFsgBQ/b8e21a97f2e275618b3dbc1fb2ed5272.jpg"
+ ]
+};
+/* ============================================================================== */
+const C=WEDDING_CONFIG,$=id=>document.getElementById(id),RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const T=new Date(C.weddingDateTime),fmt=(o)=>new Intl.DateTimeFormat("en-GB",{timeZone:C.timeZone,...o}).format(T);
+const pair=C.nameOrder==="groom-first"?[C.groom,C.bride]:[C.bride,C.groom];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("bless").textContent=C.blessingLine;$("sub").textContent=C.heroSubtitle;
+$("names").innerHTML=`<span>${esc(pair[0])}</span><em>&amp;</em><span>${esc(pair[1])}</span>`;
+$("fnames").innerHTML=`${esc(pair[0])} <em style="display:inline">&amp;</em> ${esc(pair[1])}`;
+const dstr=isNaN(T)?"":fmt({day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+$("hdate").textContent=$("fdate").textContent=dstr;$("cdh").textContent=dstr;
+$("welcome").textContent=C.welcomeMessage;$("foot").textContent=C.footerMessage;$("fam").textContent=C.familiesLine;
+$("vn").textContent=C.venueName;$("va").textContent=C.venueAddress;$("dc").textContent=C.dressCode;
+const dir=$("dir");C.mapsUrl?dir.href=C.mapsUrl:(dir.style.display="none");
+
+const fmtEvDate=d=>new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"long",year:"numeric"}).format(new Date(d+"T00:00:00"));
+const fmtEvTime=t=>{const[h,m]=t.split(":").map(Number);return`${h%12||12}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`};
+$("tl").innerHTML=C.events.map(e=>`<article class="ev rv"><h3>${esc(e.name)}</h3><p>${esc(fmtEvDate(e.date))} · ${esc(fmtEvTime(e.time))}${e.venue?`<br>${esc(e.venue)}`:""}${e.dress?`<br><em>Dress: ${esc(e.dress)}</em>`:""}${e.map?`<br><a href="${esc(e.map)}" target="_blank" rel="noopener">Directions</a>`:""}</p></article>`).join("");
+
+/* countdown */
+function tick(){const ms=T-Date.now();if(isNaN(T))return;
+ if(ms<=0){$("cd").style.display="none";$("cdm").textContent="The celebration has begun — thank you for joining us!";return}
+ const f=(id,v)=>$(id).textContent=String(v).padStart(2,"0");
+ f("d",Math.floor(ms/864e5));f("h",Math.floor(ms/36e5%24));f("m",Math.floor(ms/6e4%60));f("s",Math.floor(ms/1e3%60))}
+tick();setInterval(()=>{if(!document.hidden)tick()},1000);
+
+/* calendar */
+const p2=n=>String(n).padStart(2,"0");
+$("ics").onclick=()=>{const ev=C.events.length?C.events:[{name:"Wedding",date:C.weddingDateTime.slice(0,10),time:C.weddingDateTime.slice(11,16),venue:C.venueName}];
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bellevoire Studio//EN"];
+ ev.forEach((e,i)=>{const s=e.date.replace(/-/g,"")+"T"+e.time.replace(":","")+"00",[h,m]=e.time.split(":").map(Number),eh=(h+3)%24;
+  L.push("BEGIN:VEVENT",`UID:${i}-${s}@bellevoire`,"DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),`DTSTART;TZID=${C.timeZone}:${s}`,`DTEND;TZID=${C.timeZone}:${e.date.replace(/-/g,"")}T${p2(eh)}${p2(m)}00`,`SUMMARY:${e.name} – ${pair.join(" & ")}`,`LOCATION:${(e.venue||"").replace(/,/g,"\\,")}`,"END:VEVENT")});
+ L.push("END:VCALENDAR");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="wedding.ics";a.click()};
+$("std").onclick=e=>{e.preventDefault();$("ics").click()};
+
+/* gallery */
+const ph=C.photos;
+const slide=(p,i)=>`<img src="${esc(p)}" alt="Wedding photograph ${i+1}" style="width:100%;height:100%;object-fit:cover" loading="lazy">`;
+$("gal").innerHTML=ph.map((p,i)=>`<button data-i="${i}" aria-label="Open photo ${i+1}">${slide(p,i)}</button>`).join("");
+let gi=0,last=null;const lb=$("lb");
+function show(i){gi=(i+ph.length)%ph.length;$("lbx").innerHTML=slide(ph[gi],gi);$("ln").textContent=`${gi+1} / ${ph.length}`}
+$("gal").onclick=e=>{const b=e.target.closest("button");if(!b)return;last=b;show(+b.dataset.i);lb.classList.add("on");$("lx").focus()};
+const close=()=>{lb.classList.remove("on");last&&last.focus()};
+$("lx").onclick=close;$("lp").onclick=()=>show(gi-1);$("lq").onclick=()=>show(gi+1);
+lb.addEventListener("keydown",e=>{if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(gi-1);if(e.key==="ArrowRight")show(gi+1);
+ if(e.key==="Tab"){const f=[...lb.querySelectorAll("button")],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+let sx=0;$("lbx").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("lbx").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(gi+(d<0?1:-1))},{passive:true});
+
+/* RSVP */
+$("rsvp").onsubmit=async e=>{e.preventDefault();const t=`RSVP — ${$("rn").value}: Message: ${$("rm").value}`,o=$("rmsg");
+ if(C.rsvpEndpoint){try{const r=await fetch(C.rsvpEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("rn").value,message:$("rm").value})});o.textContent=r.ok?"Thank you — your RSVP was received.":"Sorry, the RSVP could not be sent. Please try again."}catch{o.textContent="Network error — RSVP not sent."}}
+ else if(C.rsvpWhatsApp){open(`https://wa.me/${C.rsvpWhatsApp.replace(/\D/g,"")}?text=${encodeURIComponent(t)}`,"_blank","noopener");o.textContent="Opening WhatsApp — please press send there to confirm."}
+ else o.textContent="RSVP is not configured yet. Nothing was sent."};
+
+$("wish").onclick=()=>{for(let i=0;i<7;i++){const l=document.createElement("i");l.className="lantern";l.style.left=(10+Math.random()*80)+"vw";l.style.setProperty("--x",(Math.random()*80-40)+"px");l.style.animationDelay=i*.25+"s";document.body.appendChild(l);setTimeout(()=>l.remove(),9000)}};
+
+/* music setup */
+let audioObj=null;
+if(C.audioSrc){
+  audioObj=new Audio(C.audioSrc);
+  audioObj.loop=true;
+  audioObj.preload="auto";
+  const m=$("music");
+  m.onclick=()=>{
+    if(audioObj.paused){ 
+      audioObj.play().catch(()=>{}); 
+      m.textContent="⏸"; 
+    } else { 
+      audioObj.pause(); 
+      m.textContent="♪"; 
+    }
+  };
+}
+
+/* NEW VIDEO ANIMATION SETUP */
+const intro = $("intro");
+const bgVideo = $("bg-video");
+const heroContent = $("hero-content");
+let started = false;
+
+function startExperience(skip = false) {
+  if (started) return;
+  started = true;
+  
+  intro.classList.add("done");
+  document.body.classList.remove("lock");
+  
+  // Start Music on User Interaction
+  if (audioObj && audioObj.paused) {
+    audioObj.play().then(() => {
+      $("music").textContent = "⏸";
+      $("music").style.display = "block";
+    }).catch(err => {
+      console.log("Audio autoplay failed:", err);
+      $("music").style.display = "block";
+    });
+  }
+
+  if (skip || RM) {
+    bgVideo.currentTime = bgVideo.duration || 8; 
+    bgVideo.pause();
+    showHeroText();
+  } else {
+    bgVideo.play().catch(()=>{
+      showHeroText();
+    });
+    
+    // The video is 8 seconds long. We show the text exactly when the curtains are wide open.
+    // 3.8 seconds is perfect timing for this specific video.
+    setTimeout(() => {
+      showHeroText();
+    }, 3800);
+    
+    // Freeze on the last frame
+    bgVideo.onended = () => {
+      bgVideo.pause();
+    };
+  }
+}
+
+function showHeroText() {
+  heroContent.classList.add("show");
+  setTimeout(() => {
+    reveal();
+    document.querySelectorAll('#hero-content .rv').forEach(el => el.classList.add('in'));
+  }, 100);
+  try { sessionStorage.setItem("seen", "1"); } catch(e) {}
+}
+
+$("cue").onclick = () => startExperience(false);
+$("skip").onclick = (e) => { e.stopPropagation(); startExperience(true); };
+
+function reveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll(".rv, .tl").forEach(el => {
+    if(!el.closest("#hero-content")) io.observe(el);
+  });
+}
+
+// Check if already seen
+if ((() => { try { return sessionStorage.getItem("seen") } catch(e) {} })() === "1") {
+  intro.classList.add("done");
+  document.body.classList.remove("lock");
+  if(audioObj) $("music").style.display = "block";
+  
+  // Directly show the last frame of the video
+  bgVideo.addEventListener('loadeddata', () => {
+      bgVideo.currentTime = 999; 
+  });
+  
+  showHeroText();
+} else {
+  $("cue").focus({preventScroll:true});
+}
+</script>
+</body>
+</html>
